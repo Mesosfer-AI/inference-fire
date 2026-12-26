@@ -74,7 +74,29 @@ cargo test --release --manifest-path rust/Cargo.toml
 python scripts/run_golden_oracle.py --release
 ```
 
-See [FEATURE-MAP.md](FEATURE-MAP.md) for the full verification matrix and [benchmarks/BENCHMARK-REPORT.md](benchmarks/BENCHMARK-REPORT.md) for full captured outputs.
+See [FEATURE-MAP.md](FEATURE-MAP.md) for the full verification matrix, [benchmarks/COLAB-L4-CUDA-BENCHMARK.md](benchmarks/COLAB-L4-CUDA-BENCHMARK.md) for the live Google Colab NVIDIA L4 CUDA report, and [benchmarks/BENCHMARK-REPORT.md](benchmarks/BENCHMARK-REPORT.md) for local CPU/iGPU captured outputs.
+
+## Google Colab NVIDIA L4 (`cuda:0`) Verified Benchmark
+
+Recorded `2026-12-26T03:22:03Z` on commit `67f6830` using Google Colab NVIDIA L4 (`23,034 MiB` VRAM, `sm_89`, Driver `580.82.07`, CUDA `13.0`, 12 vCPU Intel Xeon @ 2.20 GHz, 52 GiB RAM, Python `3.13.18`) in an isolated `uv` environment (`torch_present: False`, PyPI `fire-ai==0.2.0b6`, crates.io `fire-ai = "0.2.0-beta.6"`, zero `FIRE_*` env vars, auto-discovered `['cpu', 'igpu', 'cuda:0']`). Prompt: `"Explain what speculative decoding is in two short sentences."` (`22` prompt tokens, `64` generated tokens, `--device cuda:0 --temp 0 --repeat-penalty 1.0 --no-think --max-tokens 64`). Full report and captured output: [benchmarks/COLAB-L4-CUDA-BENCHMARK.md](benchmarks/COLAB-L4-CUDA-BENCHMARK.md).
+
+- **Automated Verification:** `check_hygiene.py` (`169` files, `0` violations), `pytest python/tests -v` (`8 passed`), `cargo test --release` (`9/9 passed`), `run_golden_oracle.py --release` (`GOLDEN ORACLE PASS`, `cos=1.000000`, `max_abs_err=9.54e-07`, `igpu_zero_fb=True`), `compare_parity.py --min-accepted 1.5` (`PARITY PASS: cases=2 cross_device=1 errors=0`, 100% character-identical 64-token output across all 4 runs).
+
+### Speculative Speedup & Runtime Telemetry (`cuda:0`)
+
+| Runtime | Device | Plain Decode (tok/s) | DFlash2 Decode (tok/s) | Speedup | Accepted/Pass | Accept % | Text Parity | Fallbacks (Plain/DFlash2) | Peak Host/Dev MB (Plain / DFlash2) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| python | cuda:0 | 8.53 | 8.77 | 1.03x | 3.11 | 20.7% | exact | 0 / 0 | 0.5 / 1398.6 vs 7.8 / 1649.4 |
+| rust | cuda:0 | 8.70 | 9.75 | 1.12x | 3.11 | 20.7% | exact | 0 / 0 | 0.0 / 1398.3 vs 0.0 / 1647.0 |
+
+### Per-Run Latency Summary (`cuda:0`)
+
+| Runtime | Device | Mode | Gen Tok | TTFT (ms) | Prefill (tok/s) | Decode (tok/s) | P50 (ms/tok) | P95 (ms/tok) |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| python | cuda:0 | plain | 64 | 527.40 | 41.71 | 8.53 | 116.85 | 117.44 |
+| python | cuda:0 | dflash2 | 64 | 519.38 | 42.36 | 8.77 | 99.34 | 197.69 |
+| rust | cuda:0 | plain | 64 | 543.28 | 40.49 | 8.70 | 114.85 | 115.34 |
+| rust | cuda:0 | dflash2 | 64 | 541.70 | 40.61 | 9.75 | 89.54 | 178.89 |
 
 ## Verified Local Benchmark & Golden Oracle
 
