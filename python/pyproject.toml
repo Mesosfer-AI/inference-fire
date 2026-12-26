@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lfm3-infer"
+version = "0.1.0"
+description = "Standalone Liquid AI LFM3-1.7B + DFlash2 speculative inference engine on Fire"
+requires-python = ">=3.10"
+dependencies = [
+    "fire-ai==0.2.0b6",
+    "numpy>=1.26.0",
+    "tokenizers>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lfm3_infer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

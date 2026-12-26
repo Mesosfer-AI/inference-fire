@@ -1,0 +1,82 @@
+{
+  "timestamp_utc": "2026-12-25T19:45:52.635358Z",
+  "min_accepted": 1.5,
+  "oracle": null,
+  "cases": [
+    {
+      "label": "py_igpu",
+      "runtime": "python",
+      "device": "igpu",
+      "text_identical": true,
+      "mean_accepted_per_pass": 2.5555555555555554,
+      "plain_cpu_fallback_ops": 0,
+      "dflash2_cpu_fallback_ops": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "label": "rs_igpu",
+      "runtime": "rust",
+      "device": "igpu",
+      "text_identical": true,
+      "mean_accepted_per_pass": 2.5555555555555554,
+      "plain_cpu_fallback_ops": 0,
+      "dflash2_cpu_fallback_ops": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "label": "py_cpu",
+      "runtime": "python",
+      "device": "cpu",
+      "text_identical": true,
+      "mean_accepted_per_pass": 2.75,
+      "plain_cpu_fallback_ops": 0,
+      "dflash2_cpu_fallback_ops": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "label": "rs_cpu",
+      "runtime": "rust",
+      "device": "cpu",
+      "text_identical": true,
+      "mean_accepted_per_pass": 2.75,
+      "plain_cpu_fallback_ops": 0,
+      "dflash2_cpu_fallback_ops": 0,
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "inputs": [],
+  "cross_device_checks": [
+    {
+      "device": "cpu",
+      "cases": [
+        "py_cpu",
+        "rs_cpu"
+      ],
+      "runtimes": [
+        "python",
+        "rust"
+      ],
+      "text_equal": true,
+      "mismatches": []
+    },
+    {
+      "device": "igpu",
+      "cases": [
+        "py_igpu",
+        "rs_igpu"
+      ],
+      "runtimes": [
+        "python",
+        "rust"
+      ],
+      "text_equal": true,
+      "mismatches": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

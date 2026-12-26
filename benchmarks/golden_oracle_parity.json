@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-25T19:34:36.546615Z",
+  "release": true,
+  "rust_oracle_path": "C:\\Users\\Lenovo\\Documents\\projects\\research-pretrain\\lfm3-infer\\benchmarks\\oracle_rust.json",
+  "python_oracle_path": "C:\\Users\\Lenovo\\Documents\\projects\\research-pretrain\\lfm3-infer\\benchmarks\\oracle_python.json",
+  "rust_exit_code": 0,
+  "python_exit_code": 0,
+  "plain_tokens_count": 10,
+  "dflash2_tokens_count": 10,
+  "plain_tokens_match": true,
+  "dflash2_tokens_match": true,
+  "plain_vs_dflash2_match": true,
+  "plain_logits_finite": true,
+  "plain_logits_cosine": 0.9999999999995779,
+  "plain_logits_max_abs_err": 7.748603820800781e-07,
+  "dflash2_logits_finite": true,
+  "dflash2_logits_cosine": 0.9999999999995779,
+  "dflash2_logits_max_abs_err": 7.748603820800781e-07,
+  "igpu_checked": true,
+  "igpu_tokens_match": true,
+  "igpu_zero_fallback": true,
+  "rust_igpu_cpu_fallback_ops": 0,
+  "python_igpu_cpu_fallback_ops": 0,
+  "thresholds": {
+    "min_cosine": 0.9995,
+    "max_abs_err": 0.0005
+  },
+  "errors": [],
+  "passed": true
+}

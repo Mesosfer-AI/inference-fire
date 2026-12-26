@@ -1,0 +1,33 @@
+# Model weights and downloaded Hugging Face artifacts
+/models/
+
+# Rust build artifacts
+/rust/target/
+
+# Python virtualenvs, builds, and caches
+/python/.venv/
+/python/build/
+/python/dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+
+# Fire runtime kernel caches
+/.fire_cache/
+**/.fire_cache/
+
+# Temporary, partial download, OS, and secret files
+*.part
+*.tmp
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Per-run benchmark captures (keep aggregated reports and parity JSONs tracked)
+/benchmarks/*.txt
+/benchmarks/oracle_*.json
+/benchmarks/py_*.json
+/benchmarks/rs_*.json
